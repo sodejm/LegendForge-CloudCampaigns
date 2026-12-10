@@ -17,6 +17,10 @@ Commit the regenerated file with changes to the dependency inputs. The required
 GitHub Actions job `pre-commit-gates` verifies the committed inventory on every
 pull request targeting `main` and every push to `main`. It fails when the file
 is missing, differs from the generated inventory, or has unreadable inputs.
+The job repeats verification after Terraform initialization, which can rewrite
+lockfiles when provider requirements change. Follow the [Terraform validation
+guide](TERRAFORM_VALIDATION.md) to refresh and commit affected locks before
+regenerating the SBOM.
 
 The SBOM marks the project inventory incomplete. Python has no lockfile, so
 the SBOM records declared requirement strings for the build, base package, and

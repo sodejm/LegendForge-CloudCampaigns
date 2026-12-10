@@ -60,3 +60,6 @@ jobs:
 
       - name: Run pre-push hooks
         run: pre-commit run --all-files --hook-stage pre-push --show-diff-on-failure
+
+      - name: Verify SBOM after Terraform validation
+        run: python scripts/generate_sbom.py --check

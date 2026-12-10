@@ -31,7 +31,12 @@ class SbomTests(unittest.TestCase):
         deployment.mkdir(parents=True)
         (deployment / "main.tf").touch()
         self.lock = deployment / ".terraform.lock.hcl"
-        self.lock.write_text('provider "registry.terraform.io/hashicorp/random" {\n  version = "3.9.1"\n}\n')
+        self.lock.write_text(
+            'provider "registry.terraform.io/hashicorp/random" {\n'
+            '  version     = "3.9.1"\n'
+            '  constraints = "~> 3.9"\n'
+            '}\n'
+        )
 
     def run_generator(self, *args):
         return subprocess.run([sys.executable, self.generator, *args], capture_output=True, text=True)
@@ -56,8 +61,13 @@ class SbomTests(unittest.TestCase):
         self.assertEqual(components["keyring"]["scope"], "optional")
         self.assertNotIn("version", components["setuptools"])
 
-        for manifest, old, new in ((self.lock, "3.9.1", "3.9.2"), (self.pyproject, "25,<26", "26,<27")):
-            with self.subTest(manifest=manifest.name):
+        input_changes = (
+            (self.lock, "3.9.1", "3.9.2"),
+            (self.lock, "~> 3.9", ">= 3.9"),
+            (self.pyproject, "25,<26", "26,<27"),
+        )
+        for manifest, old, new in input_changes:
+            with self.subTest(manifest=manifest.name, change=new):
                 contents = manifest.read_text()
                 manifest.write_text(contents.replace(old, new))
                 stale = self.run_generator("--check")
