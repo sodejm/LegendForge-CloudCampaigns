@@ -291,7 +291,9 @@ After pushing to GitHub (`sodejm/LegendForge-CloudCampaigns`), the workflow at:
 
 - `.github/workflows/quality-security.yml`
 
-runs the same pre-commit and pre-push quality/security gates in CI.
+runs the same pre-commit and pre-push quality/security gates in CI. The required
+`pre-commit-gates` job also verifies the committed CycloneDX SBOM. See [Software
+bill of materials](docs/SBOM.md) for coverage and regeneration instructions.
 
 ## 🤝 Contributing
 

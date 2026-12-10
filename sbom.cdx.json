@@ -1,0 +1,307 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "project:legendforge-campaigns",
+      "name": "legendforge-campaigns",
+      "version": "0.1.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "python-requirement:keyring",
+      "name": "keyring",
+      "purl": "pkg:pypi/keyring",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "legendforge:python:extra:credentials",
+          "value": "keyring>=25,<26"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-requirement:setuptools",
+      "name": "setuptools",
+      "purl": "pkg:pypi/setuptools",
+      "properties": [
+        {
+          "name": "legendforge:python:build-system",
+          "value": "setuptools>=77"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/aws",
+      "name": "aws",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/aws/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "ff33de756d8164e2c2bac6047593c4155708d89acd69761de60447a9c67abaf4"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/aws-low-cost",
+      "name": "aws-low-cost",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/aws-low-cost/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "ff33de756d8164e2c2bac6047593c4155708d89acd69761de60447a9c67abaf4"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/azure",
+      "name": "azure",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/azure/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "be5ade74f32fdf0c070051156dd1931ed88a4cfb991b0adc394baf3c058c22ec"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/gcp",
+      "name": "gcp",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/gcp/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "d83dd5f32c8c3895182dfbc16e0c544111940ddc506e1e81c6c76e97104ca2f8"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/gcp-low-cost",
+      "name": "gcp-low-cost",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/gcp-low-cost/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "ab7fd1987e83fba93ea91a14af6253e59a45c0ce4995af7fb1ccc0c9e9b0a8be"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "terraform-deployment:infrastructure/deployments/hetzner",
+      "name": "hetzner",
+      "properties": [
+        {
+          "name": "legendforge:terraform:lockfile",
+          "value": "infrastructure/deployments/hetzner/.terraform.lock.hcl"
+        },
+        {
+          "name": "legendforge:terraform:lockfile:sha256",
+          "value": "723ab8ff62319b37e92f125614486cb6eceadf78557a5cab91c8deb7d46f85a9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hashicorp/aws@6.74.0",
+      "group": "hashicorp",
+      "name": "aws",
+      "version": "6.74.0",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hashicorp/aws"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hashicorp/aws/6.74.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hashicorp/azurerm@5.15.0",
+      "group": "hashicorp",
+      "name": "azurerm",
+      "version": "5.15.0",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hashicorp/azurerm"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hashicorp/google-beta@8.12.0",
+      "group": "hashicorp",
+      "name": "google-beta",
+      "version": "8.12.0",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hashicorp/google-beta"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hashicorp/google-beta/8.12.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hashicorp/google@8.12.0",
+      "group": "hashicorp",
+      "name": "google",
+      "version": "8.12.0",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hashicorp/google"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hashicorp/google/8.12.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hashicorp/random@3.9.1",
+      "group": "hashicorp",
+      "name": "random",
+      "version": "3.9.1",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hashicorp/random"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hashicorp/random/3.9.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "terraform-provider:registry.terraform.io/hetznercloud/hcloud@1.70.2",
+      "group": "hetznercloud",
+      "name": "hcloud",
+      "version": "1.70.2",
+      "properties": [
+        {
+          "name": "legendforge:terraform:provider-address",
+          "value": "registry.terraform.io/hetznercloud/hcloud"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://registry.terraform.io/providers/hetznercloud/hcloud/1.70.2"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "project:legendforge-campaigns",
+      "dependsOn": [
+        "python-requirement:keyring",
+        "python-requirement:setuptools",
+        "terraform-deployment:infrastructure/deployments/aws",
+        "terraform-deployment:infrastructure/deployments/aws-low-cost",
+        "terraform-deployment:infrastructure/deployments/azure",
+        "terraform-deployment:infrastructure/deployments/gcp",
+        "terraform-deployment:infrastructure/deployments/gcp-low-cost",
+        "terraform-deployment:infrastructure/deployments/hetzner"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/aws",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hashicorp/aws@6.74.0"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/aws-low-cost",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hashicorp/aws@6.74.0"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/azure",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hashicorp/azurerm@5.15.0",
+        "terraform-provider:registry.terraform.io/hashicorp/random@3.9.1"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/gcp",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hashicorp/google-beta@8.12.0",
+        "terraform-provider:registry.terraform.io/hashicorp/google@8.12.0",
+        "terraform-provider:registry.terraform.io/hashicorp/random@3.9.1"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/gcp-low-cost",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hashicorp/google@8.12.0"
+      ]
+    },
+    {
+      "ref": "terraform-deployment:infrastructure/deployments/hetzner",
+      "dependsOn": [
+        "terraform-provider:registry.terraform.io/hetznercloud/hcloud@1.70.2"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "project:legendforge-campaigns"
+      ]
+    }
+  ]
+}

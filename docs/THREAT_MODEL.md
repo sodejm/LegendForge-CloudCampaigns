@@ -156,8 +156,8 @@ validation before the affected release/capability expansion and schedule P2 with
 
 - Attack path / prerequisite: A compromised dependency, image or workflow obtains developer or release authority.
 - Inherent impact: High; likelihood: Medium; priority: P1.
-- Existing evidence / limitation: Repository validation is evidence of local checks, not proof of dependency provenance or hosted policy.
-- Proposed mitigation and validation: Inventory and pin applicable dependencies/actions/images; review changes, scan known issues and verify exact release artifact provenance.
+- Existing control and evidence: The required `pre-commit-gates` job checks the [CycloneDX SBOM](SBOM.md) against the Terraform provider locks and Python dependency declarations. Pull request inputs are read by a job with read-only repository permissions. The inventory documents its coverage limits.
+- Proposed mitigation and validation: Review dependency changes, inventory CI tooling and deployed images, scan for known issues, and verify the provenance of the exact release artifacts.
 - Residual risk / status: unverified; human review and evidence pending. Retain
   this entry until a reviewer records outcome, exact revision and remaining risk.
 
